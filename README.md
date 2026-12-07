@@ -1,1 +1,1 @@
-# E-Learning-Reinvented-Expioring-Innovative-Srategies-for-Digital-Education
+# E-Learning-Reinvented-Exploring-Innovative-Srategies-for-Digital-Education
