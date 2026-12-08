@@ -1,0 +1,290 @@
+{% extends "base.html" %}
+
+{% block title %}Edify: 3D Virtual Laboratory Simulation & Cognitive AI Mentor{% endblock %}
+
+{% block content %}
+<div class="sim-container">
+  <!-- 3D Canvas Viewport -->
+  <div class="viewport-area">
+    <div id="canvas-container"></div>
+
+    <!-- Floating Diegetic HUD Layer -->
+    <div class="hud-layer">
+      <!-- HUD Top Bar -->
+      <div class="hud-top-bar">
+        <!-- Module Selection Card -->
+        <div class="module-selector-card">
+          <label for="module-select" style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-dim); font-weight: 700;">Active Machine Twin:</label>
+          <select id="module-select" class="select-styled" onchange="window.edifyApp.loadModule(this.value)">
+            {% for mod_id, mod in modules.items() %}
+            <option value="{{ mod_id }}">{{ mod.title }}</option>
+            {% endfor %}
+          </select>
+          <button class="nav-tab-btn" onclick="toggleWristUI()" style="padding: 6px 12px; border: 1px solid var(--border-color);" title="Diegetic Wrist UI (Spatial Panel)">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>
+            Wrist-UI Hologram
+          </button>
+        </div>
+
+        <!-- Live Technical Performance Score (TPS) Card (Chapter 7.3) -->
+        <div class="tps-live-card" title="Formula: TPS = [(A × 0.5) + (S × 0.3)] / (T × 0.2)">
+          <div class="tps-ring-container">
+            <svg width="58" height="58" viewBox="0 0 36 36">
+              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3.5" />
+              <path id="tps-circular-path" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#00f0ff" stroke-width="3.5" stroke-dasharray="90, 100" stroke-linecap="round" />
+            </svg>
+            <span class="tps-val-text" id="tps-score-num">92.4</span>
+          </div>
+
+          <div class="tps-info-cols">
+            <div class="tps-stat-item">
+              <span class="tps-stat-label">Accuracy (50%)</span>
+              <span class="tps-stat-value val-acc" id="tps-acc-num">95.0%</span>
+            </div>
+            <div class="tps-stat-item">
+              <span class="tps-stat-label">Safety (30%)</span>
+              <span class="tps-stat-value val-safe" id="tps-safe-num">100.0%</span>
+            </div>
+            <div class="tps-stat-item">
+              <span class="tps-stat-label">Efficiency (20%)</span>
+              <span class="tps-stat-value val-eff" id="tps-eff-num">92.0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HUD Mid / Active Objective & AI Guidance -->
+      <div class="hud-mid-area">
+        <!-- Step Objective Box -->
+        <div class="objective-box">
+          <div class="objective-step-header">
+            <span class="step-badge" id="step-badge-text">DAG NODE: CNC_01_PPE</span>
+            <span class="ai-state-pill state-idle" id="ai-state-indicator">IDLE</span>
+          </div>
+
+          <h2 class="objective-title" id="step-title-text">Equip Personal Protective Equipment (PPE)</h2>
+          <p class="objective-desc" id="step-desc-text">Don ANSI-certified safety glasses, nitrile cut-resistant gloves, and hearing protection before approaching the CNC envelope.</p>
+
+          <div class="safety-alert-strip">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+            <span id="safety-alert-text">OSHA 1910.133 - Eye and face protection mandatory within 3 meters.</span>
+          </div>
+
+          <div class="objective-telemetry">
+            <div class="telem-box">
+              <div class="telem-label">REQUIRED TOOL</div>
+              <div id="telem-req-tool" style="color: var(--cyan-glow); font-weight: 700;">PPE KIT</div>
+            </div>
+            <div class="telem-box">
+              <div class="telem-label">TOLERANCE</div>
+              <div id="telem-tolerance" style="color: var(--emerald-glow); font-weight: 700;">±0.20m</div>
+            </div>
+            <div class="telem-box">
+              <div class="telem-label">TARGET COORDS</div>
+              <div id="telem-coords" style="color: #cbd5e1;">(0.0, 1.6, 0.8)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cognitive AI Mentor Box -->
+        <div class="ai-mentor-box">
+          <div class="mentor-header">
+            <div class="mentor-avatar">
+              <div class="avatar-icon">AI</div>
+              <div>
+                <div class="mentor-name">Cognitive AI Mentor</div>
+                <div class="mentor-subtitle">Procedural DAG Tracking Engine</div>
+              </div>
+            </div>
+
+            <div class="waveform">
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+            </div>
+          </div>
+
+          <div class="mentor-message">
+            <span id="mentor-message-text">Select your Personal Protective Equipment (PPE) from the lower tool belt to establish operator safety readiness.</span>
+          </div>
+
+          <div class="mentor-actions">
+            <button id="btn-ghost-hint" class="btn-ghost-hint" onclick="window.edifyApp.triggerGhostHint(true)" title="Spawn 3D Holographic Ghost Model trajectory (Table 7.2)">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <span>3D Ghost Hint</span>
+            </button>
+            <button class="btn-voice-toggle" id="btn-voice-toggle" onclick="toggleAudio()" title="Toggle AI Mentor Voice Speech">
+              <svg id="voice-icon-on" width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tool Belt (Interactors) -->
+    <div class="tool-belt-bar">
+      <div class="tool-belt-title">Interactors</div>
+
+      <div class="tool-slot selected" data-tool="PPE_KIT" onclick="window.edifyApp.selectTool('PPE_KIT')" title="ANSI-Certified Personal Protective Equipment">
+        <span class="tool-icon">🧤</span>
+        <span class="tool-name">PPE Kit</span>
+        <span class="tool-shortcut">1</span>
+      </div>
+
+      <div class="tool-slot" data-tool="CALIPER" onclick="window.edifyApp.selectTool('CALIPER')" title="Digital Vernier Caliper (0.01mm resolution)">
+        <span class="tool-icon">📏</span>
+        <span class="tool-name">Caliper</span>
+        <span class="tool-shortcut">2</span>
+      </div>
+
+      <div class="tool-slot" data-tool="TORQUE_WRENCH" onclick="window.edifyApp.selectTool('TORQUE_WRENCH')" title="Calibrated Torque Wrench (65 N·m)">
+        <span class="tool-icon">🔧</span>
+        <span class="tool-name">Torque Wrench</span>
+        <span class="tool-shortcut">3</span>
+      </div>
+
+      <div class="tool-slot" data-tool="MULTIMETER" onclick="window.edifyApp.selectTool('MULTIMETER')" title="Fluke CAT IV High-Voltage Multimeter">
+        <span class="tool-icon">⚡</span>
+        <span class="tool-name">Multimeter</span>
+        <span class="tool-shortcut">4</span>
+      </div>
+
+      <div class="tool-slot" data-tool="LOTO_LOCK" onclick="window.edifyApp.selectTool('LOTO_LOCK')" title="OSHA Safety Lockout Hasp & Danger Tag">
+        <span class="tool-icon">🔒</span>
+        <span class="tool-name">LOTO Lock</span>
+        <span class="tool-shortcut">5</span>
+      </div>
+
+      <div class="tool-slot" data-tool="SAFETY_SHIELD" onclick="window.edifyApp.selectTool('SAFETY_SHIELD')" title="Polycarbonate Interlocked Safety Enclosure Door">
+        <span class="tool-icon">🛡️</span>
+        <span class="tool-name">Safety Shield</span>
+        <span class="tool-shortcut">6</span>
+      </div>
+
+      <div class="tool-slot" data-tool="CONSOLE_BUTTON" onclick="window.edifyApp.selectTool('CONSOLE_BUTTON')" title="Cycle Start Button on Console">
+        <span class="tool-icon">🟢</span>
+        <span class="tool-name">Cycle Start</span>
+        <span class="tool-shortcut">7</span>
+      </div>
+
+      <div class="tool-slot" data-tool="DISCONNECT_LEVER" onclick="window.edifyApp.selectTool('DISCONNECT_LEVER')" title="ACB Vacuum Breaker Disconnect Rack-Out Lever">
+        <span class="tool-icon">🕹️</span>
+        <span class="tool-name">Trip Breaker</span>
+        <span class="tool-shortcut">8</span>
+      </div>
+
+      <div class="tool-slot" data-tool="GROUND_CLAMP" onclick="window.edifyApp.selectTool('GROUND_CLAMP')" title="Earth Grounding Cluster Cable">
+        <span class="tool-icon">🗜️</span>
+        <span class="tool-name">Ground Clamp</span>
+        <span class="tool-shortcut">9</span>
+      </div>
+
+      <div class="tool-slot" data-tool="VALVE_KEY" onclick="window.edifyApp.selectTool('VALVE_KEY')" title="Chilled Water Cooling Valve Handwheel">
+        <span class="tool-icon">⭕</span>
+        <span class="tool-name">Valve Key</span>
+        <span class="tool-shortcut">0</span>
+      </div>
+    </div>
+
+    <!-- Diegetic Wrist-UI Hologram Window -->
+    <div class="wrist-ui-modal" id="wrist-ui-modal">
+      <div class="wrist-header">
+        <span class="wrist-title">WRIST-UI // SPATIAL HUD</span>
+        <button class="wrist-close" onclick="toggleWristUI()">✕</button>
+      </div>
+      <div class="wrist-telemetry-row">
+        <span style="color: var(--text-dim);">HMD Frame Rate:</span>
+        <span style="color: var(--emerald-glow); font-family: var(--font-mono);">89.8 FPS (Target 90)</span>
+      </div>
+      <div class="wrist-telemetry-row">
+        <span style="color: var(--text-dim);">Spatial Model:</span>
+        <span style="color: var(--cyan-glow);">Diegetic Sockets & Interactors</span>
+      </div>
+      <div class="wrist-telemetry-row">
+        <span style="color: var(--text-dim);">Cyber-Sickness Mitigation:</span>
+        <span style="color: #cbd5e1;">Zero Latency Anchor</span>
+      </div>
+      <div class="wrist-telemetry-row">
+        <span style="color: var(--text-dim);">Cognitive Load Index:</span>
+        <span style="color: var(--emerald-glow);">Optimal (ITS Guided)</span>
+      </div>
+      <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.7rem; color: var(--text-muted);">
+        Diegetic UI is embedded directly into the 3D world, replacing traditional flat menus with physical gauges and wrist telemetry.
+      </div>
+    </div>
+
+    <!-- Procedure Completed Celebration Modal -->
+    <div id="completion-modal" style="display: none; position: absolute; inset: 0; background: rgba(5,8,17,0.85); backdrop-filter: blur(12px); z-index: 2000; align-items: center; justify-content: center;">
+      <div style="background: var(--bg-card); border: 2px solid var(--cyan-glow); box-shadow: 0 0 40px rgba(0,240,255,0.4); border-radius: 18px; padding: 36px; max-width: 520px; text-align: center;">
+        <div style="font-size: 3rem; margin-bottom: 12px;">🏆</div>
+        <h2 style="font-size: 1.6rem; color: #fff; margin-bottom: 8px;">Procedure Mastered!</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+          You successfully satisfied all Directed Acyclic Graph (DAG) state transitions with zero safety violations.
+        </p>
+
+        <div style="background: rgba(0,240,255,0.08); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; margin-bottom: 24px;">
+          <div style="font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase;">Technical Performance Score (TPS)</div>
+          <div style="font-size: 2.8rem; font-weight: 800; font-family: var(--font-mono); color: var(--cyan-glow);" id="final-tps-score">94.8</div>
+          <div style="font-size: 0.75rem; color: var(--emerald-glow); font-family: var(--font-mono);">GRADE: EXCELLENT (INDUSTRY CERTIFIED)</div>
+        </div>
+
+        <div style="display: flex; gap: 12px;">
+          <button class="nav-tab-btn" onclick="document.getElementById('completion-modal').style.display='none'; window.edifyApp.loadModule(window.edifyApp.currentModuleId);" style="flex: 1; justify-content: center; background: rgba(255,255,255,0.1); color: #fff;">
+            Restart Simulation
+          </button>
+          <a href="/analytics" class="nav-tab-btn" style="flex: 1; justify-content: center; background: var(--cyan-glow); color: #000; font-weight: 700;">
+            View Full Analytics
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/edify_simulation.js') }}"></script>
+<script>
+  function toggleWristUI() {
+    const modal = document.getElementById('wrist-ui-modal');
+    modal.style.display = (modal.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function toggleAudio() {
+    if (!window.edifyApp) return;
+    window.edifyApp.audioEnabled = !window.edifyApp.audioEnabled;
+    const btn = document.getElementById('btn-voice-toggle');
+    if (window.edifyApp.audioEnabled) {
+      btn.style.color = '#fff';
+      window.edifyApp.speakMentor("Audio cues enabled.");
+    } else {
+      btn.style.color = '#64748b';
+    }
+  }
+
+  // Keyboard Shortcuts for Tool Belt: 1-9, 0
+  window.addEventListener('keydown', (e) => {
+    if (!window.edifyApp) return;
+    const keyMap = {
+      '1': 'PPE_KIT',
+      '2': 'CALIPER',
+      '3': 'TORQUE_WRENCH',
+      '4': 'MULTIMETER',
+      '5': 'LOTO_LOCK',
+      '6': 'SAFETY_SHIELD',
+      '7': 'CONSOLE_BUTTON',
+      '8': 'DISCONNECT_LEVER',
+      '9': 'GROUND_CLAMP',
+      '0': 'VALVE_KEY'
+    };
+    if (keyMap[e.key]) {
+      window.edifyApp.selectTool(keyMap[e.key]);
+    } else if (e.key === 'h' || e.key === 'H') {
+      window.edifyApp.triggerGhostHint(true);
+    }
+  });
+</script>
+{% endblock %}
+

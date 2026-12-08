@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Edify: Procedural Directed Acyclic Graph (DAG) AI Engine{% endblock %}
+
+{% block content %}
+<div class="dag-page-container">
+  <div class="page-header">
+    <h1 class="page-title">Directed Acyclic Graph (DAG) & AI Mentor Logic</h1>
+    <p class="page-subtitle">
+      Chapter 7 Methodology: Procedural validation of student actions against mathematical DAG specifications and Table 7.2 Ghost-Hint state transitions.
+    </p>
+  </div>
+
+  <!-- Module Selector for DAG -->
+  <div style="margin-bottom: 24px; display: flex; gap: 12px; align-items: center;">
+    <span style="font-size: 0.85rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700;">Select Procedural DAG:</span>
+    <select id="dag-module-selector" class="select-styled" onchange="renderActiveDAG(this.value)">
+      {% for mod_id, mod in modules.items() %}
+      <option value="{{ mod_id }}">{{ mod.title }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <!-- Interactive DAG Node Visualizer -->
+  <div class="dag-graph-canvas" style="margin-bottom: 30px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <h3 style="font-size: 1.1rem; color: #fff; font-weight: 700;" id="dag-graph-title">Procedural Nodes Flow</h3>
+      <span style="font-size: 0.75rem; color: var(--cyan-glow); font-family: var(--font-mono);">Directed Graph // No Cyclic Loops Allowed</span>
+    </div>
+
+    <!-- Container for dynamic node flow cards -->
+    <div class="dag-node-grid" id="dag-nodes-container">
+      <!-- Populated via JavaScript -->
+    </div>
+  </div>
+
+  <!-- Tables 7.1, 7.2, and AI Decision Flow -->
+  <div class="analytics-grid">
+    <!-- Table 7.1 Specification Card -->
+    <div class="analytics-card analytics-card-wide">
+      <div class="card-title">
+        <span>Table 7.1 DAG Node Attribute Definition</span>
+        <span class="badge-tag badge-info">Procedural Schema</span>
+      </div>
+      <table class="table-styled">
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Data Type</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-family: var(--font-mono); color: var(--cyan-glow);">Node_ID</td>
+            <td>String</td>
+            <td>Unique identifier for the procedural milestone</td>
+          </tr>
+          <tr>
+            <td style="font-family: var(--font-mono); color: var(--cyan-glow);">Target_Transform</td>
+            <td>Vector3</td>
+            <td>The 3D (x, y, z) spatial coordinates and orientation in virtual space</td>
+          </tr>
+          <tr>
+            <td style="font-family: var(--font-mono); color: var(--cyan-glow);">Tolerance_Radius</td>
+            <td>Float</td>
+            <td>Allowed margin of error (Δd) before warning or failure is triggered</td>
+          </tr>
+          <tr>
+            <td style="font-family: var(--font-mono); color: var(--cyan-glow);">Required_Tool</td>
+            <td>Integer / Enum</td>
+            <td>ID of the mandatory interactor (e.g. Wrench, Caliper, Multimeter)</td>
+          </tr>
+          <tr>
+            <td style="font-family: var(--font-mono); color: var(--cyan-glow);">Next_Node</td>
+            <td>List</td>
+            <td>Pointers to all valid next steps in the procedural graph</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- AI Decision Flowchart Card -->
+    <div class="analytics-card">
+      <div class="card-title">
+        <span>Figure 7.1 AI Decision Logic</span>
+        <span class="badge-tag badge-success">Active AI Rule</span>
+      </div>
+      <div style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.6; display: flex; flex-direction: column; gap: 12px;">
+        <div style="background: rgba(0,0,0,0.4); padding: 10px; border-radius: 8px; border-left: 3px solid var(--cyan-glow);">
+          <strong>1. Start Step:</strong> Monitor student interactor transform and tool selection.
+        </div>
+        <div style="background: rgba(0,0,0,0.4); padding: 10px; border-radius: 8px; border-left: 3px solid var(--purple-accent);">
+          <strong>2. Detect Action:</strong> Calculate Euclidean distance: 
+          <code style="font-family: var(--font-mono); color: var(--cyan-glow);">Δd = ||p_user - p_target||</code>
+        </div>
+        <div style="background: rgba(0,0,0,0.4); padding: 10px; border-radius: 8px; border-left: 3px solid var(--emerald-glow);">
+          <strong>3. Is Action in DAG?</strong>
+          <br>• If <strong>YES</strong> (Δd ≤ tol & Tool matches): Proceed to Next_Node.
+          <br>• If <strong>NO</strong>: Trigger Ghost Hint, highlight yellow, and log to Error_Store.
+        </div>
+        <div style="background: rgba(0,0,0,0.4); padding: 10px; border-radius: 8px; border-left: 3px solid #ffb300);">
+          <strong>4. Inactivity Watchdog:</strong> If inactive > 15s, transition to Assistance state.
+        </div>
+      </div>
+    </div>
+
+    <!-- Table 7.2 State Transition Card -->
+    <div class="analytics-card analytics-card-full">
+      <div class="card-title">
+        <span>Table 7.2 AI Ghost-Hint State Transition Logic</span>
+        <span class="badge-tag badge-warning">State Machine</span>
+      </div>
+      <table class="table-styled">
+        <thead>
+          <tr>
+            <th>Current State</th>
+            <th>Trigger Condition</th>
+            <th>System Action</th>
+            <th>Audio/Visual Manifestation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge-tag" style="background: rgba(148,163,184,0.2); color: #cbd5e1;">Idle</span></td>
+            <td>Node <code style="font-family: var(--font-mono);">is_active = true</code></td>
+            <td>Monitor User Hand & Tool Tracking Coordinates</td>
+            <td>Passive spatial socket marker glowing cyan; timer running</td>
+          </tr>
+          <tr>
+            <td><span class="badge-tag badge-warning">Warning</span></td>
+            <td><code style="font-family: var(--font-mono);">Distance > Tolerance</code> OR Wrong Tool</td>
+            <td>Highlight the component in yellow / red</td>
+            <td>Auditory buzzer prompt: "Caution: Tool alignment out of tolerance"</td>
+          </tr>
+          <tr>
+            <td><span class="badge-tag" style="background: rgba(255,23,68,0.2); color: #ff1744; border: 1px solid #ff1744;">Assistance</span></td>
+            <td>Inactivity > 15 Seconds OR 3+ Failures</td>
+            <td>Instantiate 3D Ghost Model in virtual space</td>
+            <td>Translucent holographic tool preview demonstrating exact trajectory vector</td>
+          </tr>
+          <tr>
+            <td><span class="badge-tag badge-success">Resolved</span></td>
+            <td><code style="font-family: var(--font-mono);">Distance < Tolerance</code> AND Correct Tool</td>
+            <td>Destroy Ghost Model & Advance DAG Pointer</td>
+            <td>Chime of affirmation, green particle sparks, mechanical animation triggered</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const modulesData = {{ modules | tojson }};
+
+  function renderActiveDAG(moduleId) {
+    const module = modulesData[moduleId];
+    if (!module) return;
+
+    document.getElementById('dag-graph-title').textContent = `${module.title} — Procedural Graph`;
+    const container = document.getElementById('dag-nodes-container');
+    container.innerHTML = '';
+
+    const dag = module.dag;
+    const nodeKeys = Object.keys(dag);
+
+    nodeKeys.forEach((key, index) => {
+      const node = dag[key];
+      const isCompleteNode = key.endsWith('_COMPLETE');
+
+      const card = document.createElement('div');
+      card.className = 'dag-node-card ' + (index === 0 ? 'active' : '');
+      card.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span style="font-size: 0.68rem; font-family: var(--font-mono); color: var(--cyan-glow);">${node.node_id}</span>
+          <span class="badge-tag ${isCompleteNode ? 'badge-success' : 'badge-info'}">${isCompleteNode ? 'FINISH' : 'STEP ' + (index + 1)}</span>
+        </div>
+        <h4 style="font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 6px;">${node.title}</h4>
+        <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 10px;">${node.description}</p>
+        
+        <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px; font-size: 0.7rem; font-family: var(--font-mono);">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+            <span style="color: var(--text-dim);">Tool:</span>
+            <span style="color: #cbd5e1;">${node.required_tool}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+            <span style="color: var(--text-dim);">Tolerance:</span>
+            <span style="color: var(--emerald-glow);">±${node.tolerance_radius}m</span>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--text-dim);">Next:</span>
+            <span style="color: var(--purple-accent);">${node.next_nodes.join(', ') || 'END'}</span>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+
+      if (index < nodeKeys.length - 1) {
+        const arrow = document.createElement('div');
+        arrow.className = 'dag-arrow';
+        arrow.innerHTML = '➔';
+        container.appendChild(arrow);
+      }
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    renderActiveDAG('cnc_machining');
+  });
+</script>
+{% endblock %}
+

@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Edify: Full Academic Project Report & Documentation{% endblock %}
+
+{% block content %}
+<div class="dag-page-container">
+  <div class="page-header">
+    <h1 class="page-title">Project Report Documentation</h1>
+    <p class="page-subtitle">
+      Bachelor of Technology (Computer Science & Engineering) Final Report — CGC College of Engineering, Landran (Mohali, Punjab)
+    </p>
+  </div>
+
+  <div class="report-content">
+    <!-- Title Page & Metadata Card -->
+    <div class="report-section" style="border-bottom: 2px solid var(--border-color); padding-bottom: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px;">
+        <div>
+          <span class="badge-tag badge-info" style="margin-bottom: 8px;">Academic Project Report (April 2026)</span>
+          <h2 style="font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 8px;">
+            E-Learning Reinvented: Exploring Innovative Strategies for Digital Education (Edify)
+          </h2>
+          <p style="color: var(--cyan-glow); font-size: 1rem; font-weight: 600;">
+            IKG Punjab Technical University, Jalandhar &bull; CGC College of Engineering, Landran
+          </p>
+        </div>
+
+        <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px 20px; font-size: 0.82rem;">
+          <div><strong style="color: var(--text-dim);">Candidate:</strong> <span style="color: #fff; font-weight: 600;">Uday Aggarwal</span></div>
+          <div><strong style="color: var(--text-dim);">Roll No:</strong> <span style="font-family: var(--font-mono); color: var(--cyan-glow);">2320211</span></div>
+          <div><strong style="color: var(--text-dim);">Branch:</strong> Computer Science and Engineering (6th Sem)</div>
+          <div><strong style="color: var(--text-dim);">Supervisor:</strong> Mr. Pankaj Palta, Assistant Professor</div>
+          <div><strong style="color: var(--text-dim);">HOD:</strong> Dr. Sushil Kamboj</div>
+          <div><strong style="color: var(--text-dim);">Director-Principal:</strong> Dr. Anuj Kumar Gupta</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Abstract -->
+    <div class="report-section">
+      <h3 class="report-heading">Abstract: The Practicality Paradox</h3>
+      <p>
+        The current pedagogical landscape in technical education is characterized by a <em>"Practicality Paradox"</em>: while digital resources are abundant, hands-on mastery remains elusive due to the high cost, physical risk, and logistical complexity of industrial laboratories. <strong>Edify</strong> is a comprehensive e-learning ecosystem designed to reinvent digital education by merging spatial computing with artificial intelligence.
+      </p>
+      <p style="margin-top: 10px;">
+        The platform utilizes High-Fidelity 3D modeling to simulate complex industrial machinery within a Virtual Reality (VR) and Augmented Reality (AR) framework. Unlike passive simulations, Edify integrates a <strong>"Cognitive AI Mentor"</strong> that utilizes real-time gesture recognition and procedural tracking to guide students.
+      </p>
+    </div>
+
+    <!-- Chapter 1 & 2 -->
+    <div class="report-section">
+      <h3 class="report-heading">Chapter 1 & 2: Theoretical Framework & The CAMIL Model</h3>
+      <p>
+        Edify builds upon the <strong>Cognitive Affective Model of Immersive Learning (CAMIL)</strong> (Makransky, 2021), identifying two critical psychological pillars:
+      </p>
+      <ul style="margin: 12px 0 12px 24px; color: #cbd5e1;">
+        <li><strong>Presence:</strong> The subjective experience of being in the virtual environment.</li>
+        <li><strong>Agency:</strong> The ability of the user to actively influence the environment through physical manipulation and tools.</li>
+      </ul>
+      <p>
+        By transforming students from passive observers into active operators, Edify reduces <em>Cognitive Overload</em> (Radianti, 2020) through real-time AI guidance that highlights exact components in 3D space.
+      </p>
+    </div>
+
+    <!-- Chapter 3: System Architecture -->
+    <div class="report-section">
+      <h3 class="report-heading">Chapter 3: System Architecture & Spatial Interaction Model</h3>
+      <p>
+        Edify is designed using a decoupled microservices architecture to ensure high performance and sub-11ms latency (&gt;90 FPS), preventing cyber-sickness in XR:
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0;">
+        <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px;">
+          <h4 style="color: var(--cyan-glow); font-size: 0.9rem; margin-bottom: 6px;">1. Interaction Engine</h4>
+          <p style="font-size: 0.78rem; color: var(--text-muted);">Three.js / WebXR real-time rendering, physics-based collision detection, and hand/interactor tracking.</p>
+        </div>
+        <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px;">
+          <h4 style="color: var(--purple-accent); font-size: 0.9rem; margin-bottom: 6px;">2. AI Inference Middleware</h4>
+          <p style="font-size: 0.78rem; color: var(--text-muted);">Python Flask + TensorFlow evaluating user coordinates against procedural Directed Acyclic Graph (DAG) nodes.</p>
+        </div>
+        <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px;">
+          <h4 style="color: var(--emerald-glow); font-size: 0.9rem; margin-bottom: 6px;">3. Analytics & Persistence</h4>
+          <p style="font-size: 0.78rem; color: var(--text-muted);">Stores Technical Performance Scores (TPS), Session_Logs, and Error_Store for educator evaluation.</p>
+        </div>
+      </div>
+
+      <div style="background: rgba(0,240,255,0.05); border-left: 4px solid var(--cyan-glow); padding: 12px 16px; margin: 16px 0; font-size: 0.85rem;">
+        <strong>Section 3.2 Diegetic UI (Spatial Socket & Interactor Model):</strong> Traditional flat menus (buttons, pop-ups) are replaced by Diegetic UI that exists naturally within the virtual world (e.g. gauges on the machine, holographic wrist panels, and socket snapping).
+      </div>
+    </div>
+
+    <!-- Chapter 4 & 5: Risk & Rationale -->
+    <div class="report-section">
+      <h3 class="report-heading">Chapter 4 & 5: Safety Benchmarks & Economic Rationalization</h3>
+      <p>
+        In hazardous domains such as High-Voltage Electrical Engineering or Chemical Processing, the <em>"First-Time Error"</em> can be catastrophic or fatal. Edify ensures that the student makes their first 100 mistakes in a controlled, risk-free virtual environment adhering to <strong>OSHA 1910.147</strong> (Lockout/Tagout) and <strong>ISO 45001</strong> standards.
+      </p>
+      <p style="margin-top: 10px;">
+        <strong>Economic Rationale:</strong> A single industrial CNC milling center costs upwards of $50,000. Maintaining a fleet of 100 machines for university engineering cohorts is economically unviable; Edify offers a one-time development cost that scales infinitely with zero component wear or consumables.
+      </p>
+    </div>
+
+    <!-- Chapter 7: Mathematical Model -->
+    <div class="report-section">
+      <h3 class="report-heading">Chapter 7: Mathematical Evaluation Model & Ghost Hint Logic</h3>
+      <p>
+        Technical readiness is graded using the objective <strong>Technical Performance Score (TPS)</strong>:
+      </p>
+
+      <div class="report-formula-box">
+        TPS = \frac{(A \times 0.5) + (S \times 0.3)}{T \times 0.2}
+      </div>
+
+      <p style="font-size: 0.85rem; color: #cbd5e1;">
+        Where <strong>A</strong> is Precision Alignment (50% weight), <strong>S</strong> is Adherence to Procedural Safety (30% weight), and <strong>T</strong> is Normalized Completion Time relative to expert benchmarks (20% weight).
+      </p>
+
+      <p style="margin-top: 14px;">
+        <strong>Table 7.2 AI Ghost-Hint State Transition Logic:</strong> When student inactivity exceeds 15 seconds or repeated misalignment occurs, the state transitions from <em>Idle</em> &rarr; <em>Warning</em> &rarr; <em>Assistance</em>, instantiating a translucent 3D Ghost Model displaying the exact motion trajectory until <em>Resolved</em>.
+      </p>
+    </div>
+
+    <!-- Chapter 9 & 10: Results & Conclusion -->
+    <div class="report-section">
+      <h3 class="report-heading">Chapter 9 & 10: Pilot Study Results & Future Scope</h3>
+      <p>
+        A pilot study involving 50 engineering students at CGC Landran validated the platform:
+      </p>
+      <ul style="margin: 10px 0 16px 24px; color: #cbd5e1;">
+        <li><strong>Completion Time:</strong> Reduced from 42 mins (traditional) to 25 mins (Edify), representing a <strong>40.5% efficiency improvement</strong>.</li>
+        <li><strong>Procedural Errors:</strong> Reduced by <strong>78.5%</strong> (from 14 errors down to 3).</li>
+        <li><strong>Knowledge Retention:</strong> Tested 7 days post-training, retention was <strong>88%</strong> for Edify compared to <strong>35%</strong> for video/manual instructions (a <strong>151% increase</strong>).</li>
+        <li><strong>Student Confidence:</strong> 92% felt confident operating actual machinery, and 88% affirmed AI Ghost Hints were vital for calibration tasks.</li>
+      </ul>
+
+      <p style="color: var(--text-muted); font-style: italic;">
+        "Edify stands as a testament to the fact that technology is at its best when it disappears, leaving only the learner and the craft."
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

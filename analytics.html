@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+
+{% block title %}Edify: Educator Analytics, Pilot Study & Technical Performance Score (TPS){% endblock %}
+
+{% block content %}
+<div class="dag-page-container">
+  <div class="page-header">
+    <h1 class="page-title">Educator Analytics & Empirical Results</h1>
+    <p class="page-subtitle">
+      Chapter 9 Evaluation: Quantitative & qualitative analysis from the 50-student pilot study conducted at CGC College of Engineering, Landran.
+    </p>
+  </div>
+
+  <!-- Key Highlight Stats -->
+  <div class="analytics-grid" style="margin-bottom: 24px;">
+    <div class="analytics-card" style="border-left: 4px solid #38bdf8;">
+      <div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">Time to Mastery</div>
+      <div style="font-size: 2.2rem; font-weight: 800; font-family: var(--font-mono); color: #38bdf8; margin: 4px 0;">-40.5%</div>
+      <div style="font-size: 0.8rem; color: var(--text-muted);">25 mins (Edify) vs 42 mins (Traditional)</div>
+    </div>
+
+    <div class="analytics-card" style="border-left: 4px solid var(--emerald-glow);">
+      <div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">Procedural Error Reduction</div>
+      <div style="font-size: 2.2rem; font-weight: 800; font-family: var(--font-mono); color: var(--emerald-glow); margin: 4px 0;">-78.5%</div>
+      <div style="font-size: 0.8rem; color: var(--text-muted);">3 errors (Edify) vs 14 errors (Traditional)</div>
+    </div>
+
+    <div class="analytics-card" style="border-left: 4px solid var(--purple-accent);">
+      <div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">7-Day Long-Term Retention</div>
+      <div style="font-size: 2.2rem; font-weight: 800; font-family: var(--font-mono); color: var(--purple-accent); margin: 4px 0;">+151%</div>
+      <div style="font-size: 0.8rem; color: var(--text-muted);">88% retention (Edify) vs 35% (Traditional)</div>
+    </div>
+  </div>
+
+  <!-- Table 9.1 Comparison & Chart -->
+  <div class="analytics-grid">
+    <!-- Table 9.1 Data Table -->
+    <div class="analytics-card analytics-card-wide">
+      <div class="card-title">
+        <span>Table 9.1 Evaluation Metrics Comparison (CGC Landran Pilot Study)</span>
+        <span class="badge-tag badge-success">50 Students Sample</span>
+      </div>
+      <table class="table-styled">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Traditional Learning</th>
+            <th>Edify (Immersive XR + AI)</th>
+            <th>Measured Improvement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight: 600;">Completion Time (mins)</td>
+            <td style="font-family: var(--font-mono); color: var(--text-muted);">42 mins</td>
+            <td style="font-family: var(--font-mono); color: var(--cyan-glow); font-weight: 700;">25 mins</td>
+            <td><span class="badge-tag badge-info">40.5% Faster</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Error Frequency (avg errors/session)</td>
+            <td style="font-family: var(--font-mono); color: var(--text-muted);">14 errors</td>
+            <td style="font-family: var(--font-mono); color: var(--emerald-glow); font-weight: 700;">3 errors</td>
+            <td><span class="badge-tag badge-success">78.5% Error Drop</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600;">Procedural Retention (7-day post-test)</td>
+            <td style="font-family: var(--font-mono); color: var(--text-muted);">35%</td>
+            <td style="font-family: var(--font-mono); color: var(--purple-accent); font-weight: 700;">88%</td>
+            <td><span class="badge-tag badge-success">151% Improvement</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Chart.js Comparison Chart -->
+      <div style="margin-top: 24px; height: 260px;">
+        <canvas id="pilotComparisonChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Qualitative Feedback & Retention Pyramid -->
+    <div class="analytics-card">
+      <div class="card-title">
+        <span>Learning Retention Pyramid</span>
+        <span class="badge-tag badge-info">CAMIL Model</span>
+      </div>
+
+      <!-- Pyramid Visualizer -->
+      <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px;">
+        <div style="background: rgba(239,68,68,0.25); border: 1px solid #ef4444; border-radius: 6px; padding: 6px 12px; font-size: 0.72rem; display: flex; justify-content: space-between;">
+          <span>Lecture</span>
+          <span style="font-family: var(--font-mono); font-weight: 700;">5%</span>
+        </div>
+        <div style="background: rgba(249,115,22,0.25); border: 1px solid #f97316; border-radius: 6px; padding: 6px 12px; font-size: 0.72rem; display: flex; justify-content: space-between;">
+          <span>Reading</span>
+          <span style="font-family: var(--font-mono); font-weight: 700;">10%</span>
+        </div>
+        <div style="background: rgba(245,158,11,0.25); border: 1px solid #f59e0b; border-radius: 6px; padding: 6px 12px; font-size: 0.72rem; display: flex; justify-content: space-between;">
+          <span>Audio-Visual</span>
+          <span style="font-family: var(--font-mono); font-weight: 700;">20%</span>
+        </div>
+        <div style="background: rgba(16,185,129,0.25); border: 1px solid #10b981; border-radius: 6px; padding: 6px 12px; font-size: 0.72rem; display: flex; justify-content: space-between;">
+          <span>Demonstration</span>
+          <span style="font-family: var(--font-mono); font-weight: 700;">30%</span>
+        </div>
+        <div style="background: rgba(6,182,212,0.25); border: 1px solid #06b6d4; border-radius: 6px; padding: 6px 12px; font-size: 0.72rem; display: flex; justify-content: space-between;">
+          <span>Group Discussion</span>
+          <span style="font-family: var(--font-mono); font-weight: 700;">50%</span>
+        </div>
+        <div style="background: rgba(0,240,255,0.4); border: 2px solid var(--cyan-glow); box-shadow: 0 0 10px rgba(0,240,255,0.4); border-radius: 6px; padding: 8px 12px; font-size: 0.76rem; display: flex; justify-content: space-between; font-weight: 700; color: #fff;">
+          <span>★ Learning by Doing (Edify VR/AR)</span>
+          <span style="font-family: var(--font-mono); color: var(--cyan-glow);">75% - 88%</span>
+        </div>
+      </div>
+
+      <!-- Qualitative Survey Percentages -->
+      <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; font-size: 0.78rem;">
+        <div style="color: var(--text-dim); text-transform: uppercase; font-weight: 700; margin-bottom: 8px;">Post-Session Survey:</div>
+        <div style="margin-bottom: 6px; display: flex; justify-content: space-between;">
+          <span>Machinery Operation Confidence:</span>
+          <strong style="color: var(--emerald-glow);">92%</strong>
+        </div>
+        <div style="margin-bottom: 6px; display: flex; justify-content: space-between;">
+          <span>Found AI "Ghost Hints" Helpful:</span>
+          <strong style="color: var(--cyan-glow);">88%</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span>Preferred Over Textbooks:</span>
+          <strong style="color: var(--purple-accent);">95%</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TPS Algorithm & Session Error Store (Table 3.2 Schema) -->
+  <div class="analytics-grid">
+    <!-- Mathematical Model Breakdown -->
+    <div class="analytics-card">
+      <div class="card-title">
+        <span>Section 7.3 Mathematical Evaluation Model</span>
+        <span class="badge-tag badge-info">Algorithm</span>
+      </div>
+      <div class="report-formula-box" style="font-size: 0.95rem;">
+        TPS = [(A × 0.5) + (S × 0.3)] / (T × 0.2)
+      </div>
+      <div style="font-size: 0.78rem; color: #cbd5e1; line-height: 1.5;">
+        <p style="margin-bottom: 6px;"><strong>• A (Accuracy - 50%):</strong> Precision of tool alignment against socket tolerance radius (Δd ≤ tol).</p>
+        <p style="margin-bottom: 6px;"><strong>• S (Safety - 30%):</strong> Strict adherence to OSHA / ISO 45001 safety sequence (mandatory PPE, breaker trip, LOTO).</p>
+        <p><strong>• T (Efficiency - 20%):</strong> Completion time normalized against expert benchmark duration.</p>
+      </div>
+    </div>
+
+    <!-- Error Store Persistence Logs (Table 3.2 Schema) -->
+    <div class="analytics-card analytics-card-wide">
+      <div class="card-title">
+        <span>Table 3.2 Error_Store Telemetry Logs</span>
+        <span class="badge-tag badge-warning">Real-Time Persistent Store</span>
+      </div>
+      <table class="table-styled">
+        <thead>
+          <tr>
+            <th>Module & Step</th>
+            <th>Error Classification</th>
+            <th>Tool Attempted</th>
+            <th>Educator Advisory / Correction</th>
+          </tr>
+        </thead>
+        <tbody id="error-store-tbody">
+          <!-- Populated from backend -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  async function loadAnalyticsData() {
+    try {
+      const resp = await fetch('/api/analytics/summary');
+      const data = await resp.json();
+
+      // Render Table 9.1 Comparison Chart
+      const ctx = document.getElementById('pilotComparisonChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Completion Time (mins)', 'Error Frequency', '7-Day Retention (%)'],
+          datasets: [
+            {
+              label: 'Traditional Learning',
+              data: [42, 14, 35],
+              backgroundColor: 'rgba(148, 163, 184, 0.4)',
+              borderColor: 'rgba(148, 163, 184, 1)',
+              borderWidth: 1
+            },
+            {
+              label: 'Edify (Immersive XR + AI)',
+              data: [25, 3, 88],
+              backgroundColor: 'rgba(0, 240, 255, 0.6)',
+              borderColor: 'rgba(0, 240, 255, 1)',
+              borderWidth: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#cbd5e1', font: { family: 'Inter' } } }
+          },
+          scales: {
+            x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+          }
+        }
+      });
+
+      // Populate Error_Store Table
+      const tbody = document.getElementById('error-store-tbody');
+      tbody.innerHTML = '';
+      data.recent_errors.forEach(err => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-family: var(--font-mono); color: var(--cyan-glow); font-size: 0.75rem;">${err.module_id}<br><span style="color: var(--text-dim);">${err.step_id}</span></td>
+          <td><span class="badge-tag badge-warning">${err.error_type}</span></td>
+          <td style="font-family: var(--font-mono); font-size: 0.75rem;">${err.user_tool}</td>
+          <td style="font-size: 0.78rem; color: #e2e8f0;">${err.correction}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+    } catch (e) {
+      console.error("Error loading analytics data", e);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', loadAnalyticsData);
+</script>
+{% endblock %}
+
